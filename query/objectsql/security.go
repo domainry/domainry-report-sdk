@@ -2,15 +2,15 @@ package objectsql
 
 import reportmodel "github.com/domainry/domainry-report-sdk/model"
 
-func SafeCrossWorkspaceAggregatePlan(plan reportmodel.ReportObjectSQLPlan) bool {
+func SafeCrossTenantAggregatePlan(plan reportmodel.ReportObjectSQLPlan) bool {
 	for _, projection := range plan.Projections {
-		if ExpressionHasAggregate(projection.Expression) || projection.Expression.Kind == "field" && projection.Expression.FieldKey == "workspace_id" || projection.Expression.Kind == "function" && projection.Expression.Name == "date_bucket" {
+		if ExpressionHasAggregate(projection.Expression) || projection.Expression.Kind == "field" && projection.Expression.FieldKey == "tenant_id" || projection.Expression.Kind == "function" && projection.Expression.Name == "date_bucket" {
 			continue
 		}
 		return false
 	}
 	for _, group := range plan.GroupBy {
-		if group.Kind == "field" && group.FieldKey == "workspace_id" || group.Kind == "function" && group.Name == "date_bucket" {
+		if group.Kind == "field" && group.FieldKey == "tenant_id" || group.Kind == "function" && group.Name == "date_bucket" {
 			continue
 		}
 		return false

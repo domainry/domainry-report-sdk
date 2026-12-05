@@ -2,7 +2,7 @@ package reportmodel
 
 // ReportObjectSQLSchema opts one Report into the restricted object_sql_v1
 // execution path. SQL authors can reference only published object and field
-// keys. Physical storage, workspace predicates, and Runtime RLS are injected
+// keys. Physical storage, tenant predicates, and Runtime RLS are injected
 // after parsing and semantic binding.
 type ReportObjectSQLSchema struct {
 	SQL string `json:"sql"`

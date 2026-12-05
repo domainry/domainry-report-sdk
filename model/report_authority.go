@@ -65,7 +65,7 @@ type ReportSubject struct {
 }
 
 func (s ReportSubject) Validate() error {
-	if !s.Principal.Known || strings.TrimSpace(s.Principal.WorkspaceID) == "" || strings.TrimSpace(s.Principal.UserID) == "" {
+	if !s.Principal.Known || strings.TrimSpace(s.Principal.TenantID) == "" || strings.TrimSpace(s.Principal.UserID) == "" {
 		return fmt.Errorf("Report subject is not authenticated")
 	}
 	if strings.TrimSpace(s.AccessScopeHash) == "" {

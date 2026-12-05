@@ -9,7 +9,7 @@ import (
 
 func TestTrustedProcessUsesOnlyExactNonSerializedCapabilities(t *testing.T) {
 	subject := ReportSubject{
-		Principal:           identitysdk.Principal{Known: true, WorkspaceID: "workspace-1", UserID: "runtime-target-executor"},
+		Principal:           identitysdk.Principal{Known: true, TenantID: "tenant-1", UserID: "runtime-target-executor"},
 		AccessScopeHash:     "scope-1",
 		TrustedProcess:      true,
 		ProcessCapabilities: []string{"report.snapshots.refresh", "opportunity.read"},

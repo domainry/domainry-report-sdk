@@ -360,7 +360,7 @@ func (c *objectSQLCompiler) compileAggregate(value sqlparser.AggrFunc) (reportmo
 }
 
 func objectSQLField(object reportengine.Object, key string) (reportengine.Field, bool) {
-	if key == "workspace_id" {
+	if key == "tenant_id" {
 		return reportengine.Field{Key: key, Type: "text"}, true
 	}
 	if key == "id" {

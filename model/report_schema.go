@@ -28,10 +28,10 @@ type ReportExecutionScopeSchema struct {
 	Mode string `json:"mode"`
 }
 
-const ReportExecutionScopeCrossWorkspaceAggregateV1 = "cross_workspace_aggregate_v1"
+const ReportExecutionScopeCrossTenantAggregateV1 = "cross_tenant_aggregate_v1"
 
-func ReportCrossWorkspaceAggregate(report ReportSchema) bool {
-	return report.ExecutionScope != nil && report.ExecutionScope.Mode == ReportExecutionScopeCrossWorkspaceAggregateV1
+func ReportCrossTenantAggregate(report ReportSchema) bool {
+	return report.ExecutionScope != nil && report.ExecutionScope.Mode == ReportExecutionScopeCrossTenantAggregateV1
 }
 
 // ReportMaterializationPolicy enables an authorization-scoped materialized

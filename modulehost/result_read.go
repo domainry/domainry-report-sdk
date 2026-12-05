@@ -8,7 +8,7 @@ import (
 
 // ResultReadScopeReader attests the exact currently authorized source
 // projection after resolving every source and field of the supplied report.
-// The opaque stable hash must bind workspace, sources, projected fields and
+// The opaque stable hash must bind tenant, sources, projected fields and
 // every effective row/relationship/organization/business-profile predicate.
 // It must change if that projection changes, including on an empty dataset.
 // An unrelated execution permission/revision change alone must not change it.

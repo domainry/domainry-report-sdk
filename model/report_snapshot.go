@@ -3,7 +3,7 @@ package reportmodel
 type ReportSnapshot struct {
 	ID              int64             `json:"id"`
 	SnapshotID      string            `json:"snapshot_id"`
-	WorkspaceID     string            `json:"workspace_id"`
+	TenantID        string            `json:"tenant_id"`
 	ReportKey       string            `json:"report_key"`
 	AccessScopeHash string            `json:"-"`
 	IdempotencyKey  string            `json:"idempotency_key"`

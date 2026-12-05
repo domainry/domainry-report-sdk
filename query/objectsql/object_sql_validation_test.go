@@ -117,8 +117,8 @@ func TestSelectedParserCanRewriteEveryBaseTableAsSecureDerivedSource(t *testing.
 		t.Fatal(err)
 	}
 	secure := map[string]string{
-		"sale":    `SELECT id, sale_id AS record_id FROM sale_physical WHERE workspace_id = :__workspace`,
-		"payment": `SELECT id, payment_id AS record_id, sale_id FROM payment_physical WHERE workspace_id = :__workspace`,
+		"sale":    `SELECT id, sale_id AS record_id FROM sale_physical WHERE tenant_id = :__tenant`,
+		"payment": `SELECT id, payment_id AS record_id, sale_id FROM payment_physical WHERE tenant_id = :__tenant`,
 	}
 	rewritten := map[string]bool{}
 	sqlparser.Rewrite(statement, func(cursor *sqlparser.Cursor) bool {

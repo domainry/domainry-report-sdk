@@ -8,7 +8,7 @@ import (
 type Snapshot struct {
 	ID              int64             `json:"id"`
 	SnapshotID      string            `json:"snapshot_id"`
-	WorkspaceID     string            `json:"workspace_id"`
+	TenantID        string            `json:"tenant_id"`
 	ReportKey       string            `json:"report_key"`
 	AccessScopeHash string            `json:"-"`
 	IdempotencyKey  string            `json:"idempotency_key"`
@@ -25,8 +25,8 @@ type Snapshot struct {
 }
 
 type SnapshotBeginRequest struct {
-	WorkspaceID, ReportKey, AccessScopeHash, IdempotencyKey string
-	StartedAt, LeaseOwner, LeaseExpiresAt                   string
+	TenantID, ReportKey, AccessScopeHash, IdempotencyKey string
+	StartedAt, LeaseOwner, LeaseExpiresAt                string
 }
 
 type SnapshotCompleteRequest struct {
@@ -37,9 +37,9 @@ type SnapshotCompleteRequest struct {
 }
 
 type SnapshotFailRequest struct {
-	WorkspaceID, ExpectedStatus, ErrorCode, LeaseOwner string
-	ID                                                 int64
-	FencingToken                                       int64
+	TenantID, ExpectedStatus, ErrorCode, LeaseOwner string
+	ID                                              int64
+	FencingToken                                    int64
 }
 
 type SnapshotClaimDisposition string
