@@ -1,5 +1,7 @@
 package reportmodel
 
+import querymodel "github.com/domainry/domainry-query-sdk/model"
+
 type LocalizedTextMap map[string]map[string]string
 
 // ReportDefinitionSchema is one immutable Report definition version. Related
@@ -16,7 +18,7 @@ type ReportSchema struct {
 	Key                  string                       `json:"key"`
 	Name                 string                       `json:"name,omitempty"`
 	I18n                 LocalizedTextMap             `json:"i18n,omitempty"`
-	ObjectSQLV1          *ReportObjectSQLSchema       `json:"object_sql_v1"`
+	ObjectSQLV1          *querymodel.Schema           `json:"object_sql_v1"`
 	RequiredPermissions  []string                     `json:"required_permissions,omitempty"`
 	AudienceRoles        []string                     `json:"audience_roles,omitempty"`
 	ExecutionScope       *ReportExecutionScopeSchema  `json:"execution_scope,omitempty"`

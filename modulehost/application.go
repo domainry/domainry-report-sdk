@@ -5,6 +5,7 @@ import (
 	"time"
 
 	notificationmodel "github.com/domainry/domainry-notification-sdk/contract"
+	querymodel "github.com/domainry/domainry-query-sdk/model"
 	reportmodel "github.com/domainry/domainry-report-sdk/model"
 	reportpersistence "github.com/domainry/domainry-report-sdk/persistence"
 )
@@ -21,7 +22,7 @@ type SubjectResolver interface {
 // request.
 type ObjectSQLExecutor interface {
 	ResolveReportObjectSQLSources(context.Context, reportmodel.ReportSchema, reportmodel.ReportSubject) (map[string]reportmodel.ReportSourceObject, error)
-	AuthorizeReportObjectSQLPlan(context.Context, reportmodel.ReportSchema, reportmodel.ReportObjectSQLPlan, reportmodel.ReportSubject) error
+	AuthorizeReportObjectSQLPlan(context.Context, reportmodel.ReportSchema, querymodel.Plan, reportmodel.ReportSubject) error
 	ExecuteReportObjectSQL(context.Context, reportmodel.ReportObjectSQLExecutionRequest) (reportmodel.ReportObjectSQLExecutionResult, error)
 }
 

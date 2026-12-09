@@ -1,5 +1,7 @@
 package reportmodel
 
+import querymodel "github.com/domainry/domainry-query-sdk/model"
+
 // ReportCatalogRequest discovers only reports executable by the current caller.
 // ReportKey selects one published definition; it is never an SQL expression.
 type ReportCatalogRequest struct {
@@ -15,12 +17,12 @@ const (
 // ReportCatalogEntry contains the authorized public contract, never authored
 // SQL, physical sources, or the host's row/field authorization predicates.
 type ReportCatalogEntry struct {
-	Key               string                     `json:"key"`
-	Name              string                     `json:"name,omitempty"`
-	DefinitionVersion string                     `json:"definition_version"`
-	Parameters        []ReportObjectSQLParameter `json:"parameters"`
-	ResultSchema      []ReportResultColumnSchema `json:"result_schema"`
-	RowLimit          int                        `json:"row_limit"`
+	Key               string                    `json:"key"`
+	Name              string                    `json:"name,omitempty"`
+	DefinitionVersion string                    `json:"definition_version"`
+	Parameters        []querymodel.Parameter    `json:"parameters"`
+	ResultSchema      []querymodel.ResultColumn `json:"result_schema"`
+	RowLimit          int                       `json:"row_limit"`
 }
 
 type ReportCatalog struct {

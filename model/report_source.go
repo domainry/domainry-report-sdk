@@ -1,6 +1,10 @@
 package reportmodel
 
-import "time"
+import (
+	"time"
+
+	querymodel "github.com/domainry/domainry-query-sdk/model"
+)
 
 // ReportSourceField and ReportSourceObject are the minimum metadata Report
 // needs to compile calculations and Object SQL. Host authorization must omit
@@ -28,14 +32,13 @@ type ReportSourceRecord struct {
 }
 
 type ReportObjectSQLExecutionRequest struct {
-	Report       ReportSchema        `json:"report"`
-	Plan         ReportObjectSQLPlan `json:"plan"`
-	Parameters   map[string]any      `json:"parameters,omitempty"`
-	Subject      ReportSubject       `json:"subject"`
-	Timeout      time.Duration       `json:"-"`
-	PageCursor   string              `json:"page_cursor,omitempty"`
-	PagePosition int                 `json:"page_position,omitempty"`
-	PageSize     int                 `json:"page_size,omitempty"`
+	Report     ReportSchema    `json:"report"`
+	Plan       querymodel.Plan `json:"plan"`
+	Parameters map[string]any  `json:"parameters,omitempty"`
+	Subject    ReportSubject   `json:"subject"`
+	Timeout    time.Duration   `json:"-"`
+	PageCursor string          `json:"page_cursor,omitempty"`
+	PageSize   int             `json:"page_size,omitempty"`
 }
 
 type ReportObjectSQLExecutionResult struct {
